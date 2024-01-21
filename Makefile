@@ -37,7 +37,6 @@ $(WFLAGS)
 UF2_VERSION_BASE = $(shell git describe --dirty=+ --always --tags)
 
 ifeq ($(CHIP_FAMILY), samd21)
-<<<<<<< HEAD
 LINKER_SCRIPT=scripts/samd21j18a.ld
 BOOTLOADER_SIZE=8192
 SELF_LINKER_SCRIPT=scripts/samd21j18a_self.ld
@@ -52,6 +51,7 @@ ifeq ($(USE_SRAM_BL_FLASH),1)
 		SELF_LINKER_SCRIPT	= scripts/samd21j17a_self_conv_bl.ld
 #		SELF_LINKER_SCRIPT	= scripts/samd21j18a_self.ld
 	else
+		CFLAGS			+= -DSRAM_BASE_ADDR=$(SRAM_BASE_ADDR) -DSRAM_BL_SIZE=0x2800 -DLED_BUILTIN=10
 		UPDATE_BL_OFST		= $(SRAM_BASE_ADDR)
 		SELF_LINKER_SCRIPT	= scripts/samd21j17a_self_sram_bl.ld
 	endif
